@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Inventory total",
+    "commit_message": "Fix empty stock totals",
+    "code_diff": "diff --git a/Stock.java b/Stock.java\n--- a/Stock.java\n+++ b/Stock.java\n@@ -8,3 +8,4 @@\n int total(List<Integer> bins) {\n+    if (bins == null) return 0;\n     return bins.stream().mapToInt(Integer::intValue).sum();\n }",
+    "recorded_score": 0.00520387
+  },
+  {
+    "title": "Label formatting",
+    "commit_message": "Use the display name for labels",
+    "code_diff": "diff --git a/Label.java b/Label.java\n--- a/Label.java\n+++ b/Label.java\n@@ -5,3 +5,3 @@\n String label(Product item) {\n-    return item.code();\n+    return item.displayName();\n }",
+    "recorded_score": 0.00044994
+  },
+  {
+    "title": "Shipping estimate",
+    "commit_message": "Handle weekends when quoting delivery dates",
+    "code_diff": "diff --git a/Delivery.java b/Delivery.java\n--- a/Delivery.java\n+++ b/Delivery.java\n@@ -2,3 +2,6 @@\n LocalDate eta(LocalDate start) {\n-    return start.plusDays(3);\n+    LocalDate date = start.plusDays(3);\n+    while (date.getDayOfWeek().getValue() > 5)\n+        date = date.plusDays(1);\n+    return date;\n }",
+    "recorded_score": 0.00158024
+  }
+]

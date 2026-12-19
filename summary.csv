@@ -1,0 +1,4 @@
+seed,commits,positive,predicted_positive,true_positive,top_size,top_positive,auc
+42,656,332,433,265,164,123,0.70617656
+88,656,332,313,203,164,111,0.66938123
+1234,656,332,291,183,164,119,0.66822847
