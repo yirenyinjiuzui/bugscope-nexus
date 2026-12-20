@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src data:; form-action 'none'; base-uri 'none'">
+<title>BugScope Nexus · Java commit review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23102944'/%3E%3Cpath d='M9 7v22m0-9Q9 14 20 14T28 6M17 26l4 4 10-12' fill='none' stroke='%2377debf' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#112d44;--muted:#465f73;--line:#d4e0e5;--accent:#006b61;--pale:#e2f5ef;--mono:Consolas,'Courier New',monospace;font:16px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--ink);background:#f2f6f7;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p,dl,dd,figure{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}button,a,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #dc7715;outline-offset:3px}button,select,input,textarea{min-height:44px;background:white;border:1px solid #9fb2bd;border-radius:7px;padding:9px 14px}button{font-weight:600;transition:background .14s}button:hover:enabled{background:#e6f1f1}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover:enabled{background:#004d46}
+button:disabled{opacity:.55;cursor:default}.wrap{width:min(1100px,94%);margin:auto}
+header{background:#102944;color:#f5fbff}.split,.brand,nav,.actions,.legend,.switches{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.split{justify-content:space-between}header .wrap{padding-top:20px}.brand{font-size:1.4rem;font-weight:700;letter-spacing:-.035em;gap:11px}.brand svg{width:36px;height:36px}
+header button,header a{color:#dce7ed;background:transparent;font-size:.9rem;text-decoration:none}header a:hover{text-decoration:underline}#lang{border:1px solid #7692a5;padding-inline:16px}#lang:hover{background:#244867}
+nav{margin-top:14px;gap:26px}nav button,nav button:hover:enabled{border:0;border-bottom:3px solid transparent;background:transparent;border-radius:0;color:#c6d7e6;padding:11px 0 13px;font-size:.96rem}nav button:hover:enabled{color:white}nav button[aria-pressed=true]{color:#fff;border-bottom-color:#69d6bc}
+main.wrap{margin-top:32px;margin-bottom:22px}
+h1{font-size:clamp(1.65rem,3vw,2.18rem);line-height:1.18;letter-spacing:-.034em;text-wrap:balance}h2{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em}
+.intro{margin:9px 0 23px;color:var(--muted);max-width:84ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(285px,1fr);gap:20px;align-items:start}
+.card{background:white;box-shadow:0 2px 3px #10294406;border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+.eyebrow{font:700 .78rem/1.5 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.095em}
+.switches{gap:4px}.switches button{min-width:50px;font-size:.91rem;padding:8px 12px;border:1px solid transparent;background:#eef3f6}
+.switches button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.legend,.fine,footer{font-size:.88rem;color:var(--muted)}
+.legend{gap:18px;margin-top:20px}.legend i{display:inline-block;background:#0a8675;width:10px;height:10px;border-radius:2px;margin-right:7px}.legend .off{background:#d5e0e6}
+.chart{margin-top:20px}.chart strong{font-size:1rem}.chart b{font:700 1.16rem var(--mono);color:var(--accent)}.chart .split{gap:7px}
+.waffle{margin:10px 0 8px;display:grid;grid-template-columns:repeat(41,minmax(0,1fr));gap:clamp(2px,.32vw,5px)}.waffle i{display:block;aspect-ratio:1;border-radius:20%;background:#d5e0e6;overflow:hidden}.waffle i em{display:block;background:#0a8675;height:100%}
+hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
+.value{display:block;font-size:clamp(2.6rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.045em;font-weight:700;margin:10px 0 6px;color:var(--ink)}
+dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:15px 0}dt{color:var(--muted)}dd{font:700 1.05rem/1.5 var(--mono)}.full{width:100%;margin-top:18px}
+details{margin-top:18px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 18px}summary{cursor:pointer;color:var(--ink);font-weight:600;padding:12px 0}details p{max-width:85ch;margin:0 0 13px}
+footer.wrap{padding:6px 0 28px;font-size:.86rem;gap:9px}
+label{font-weight:600;display:block;margin:16px 0 7px}input,textarea{width:100%;display:block}input{font-size:1rem}textarea,pre{background:#122b40;color:#e3edf5;font: .88rem/1.62 var(--mono);border:0;padding:15px;min-height:220px;border-radius:8px;overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}textarea{resize:vertical}pre span{display:block}.add{color:#a3f1cb;background:#184941}.del{color:#ffd0c1;background:#513444}.meta{color:#a5cbea}
+#msg{font:1rem/1.4 var(--mono);background:white;color:var(--ink);border:1px solid #9fb2bd;min-height:46px;padding:10px 12px}
+@media(max-width:500px){#msg{min-height:74px}}
+#score{font-family:var(--mono);font-size:clamp(2rem,3vw,2.6rem)}
+.editline{margin:12px 0 7px;gap:6px}.editline button{padding:8px 11px;border-color:transparent;color:var(--accent);background:var(--pale)}.editline label{margin:0}
+#notice{min-height:1.5em;margin-top:10px}#reset{color:var(--accent);border:0;background:white}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid var(--line);padding:14px 5px}thead{color:var(--muted)}td:last-child{font-family:var(--mono)}[hidden]{display:none!important}
+@media(max-width:875px){.layout{grid-template-columns:1fr}.card{padding:20px}main.wrap{margin-top:22px}aside dl{max-width:580px}aside .primary{max-width:340px}.intro{margin:9px 0 18px}.waffle{gap:3px}}
+@media(max-width:590px){.wrap{width:93%}header .wrap{padding-top:12px}nav{gap:16px;margin-top:7px}nav button,nav button:hover:enabled{font-size:.86rem;padding-block:10px}.brand{font-size:1.12rem;gap:7px}.brand svg{width:28px}.actions{gap:9px}header .split{gap:4px}#lang{padding:6px 9px}header a{font-size:.8rem}.card{padding:16px}.waffle{gap:2px}.intro{font-size:.94rem}.switches{gap:4px;flex-wrap:wrap}.switches button{padding-inline:10px;min-width:44px}select{width:100%}.legend{gap:10px;font-size:.81rem}.layout{gap:14px}th,td{padding:11px 2px;font-size:.8rem;overflow-wrap:anywhere}#history table{table-layout:fixed}#history .card{padding-inline:12px}pre,textarea{padding:11px;font-size:.8rem}}
+@media(max-width:415px){header .actions a{display:none}nav{gap:5px;justify-content:space-between}nav button,nav button:hover:enabled{font-size:.82rem}.card{padding:13px}.fine{font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="split"><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#77debf" stroke-width="2.5" aria-hidden="true"><path d="M8 8v20m0-8c0-6 19 0 19-10V7"/><circle cx="8" cy="6" r="3.6" fill="#102944"/><circle cx="8" cy="29" r="3.6" fill="#102944"/><circle cx="27" cy="6" r="3.6" fill="#102944"/><path d="m19 26 5 5 9-11" stroke="white"/></svg>BugScope Nexus</div>
+<div class="actions"><a href="https://github.com/yirenyinjiuzui/bugscope-nexus" target="_blank" rel="noopener">GitHub ↗</a><button id="lang">中文</button></div></div>
+<nav><button data-page="study" aria-pressed="true" data-zh="JDT 实验">JDT study</button><button data-page="review" aria-pressed="false" data-zh="代码审查">Review a change</button><button data-page="history" aria-pressed="false"><span data-zh="已保存">Saved</span> (<span id="count">0</span>)</button></nav>
+</div></header>
+<main class="wrap">
+<section id="study">
+<h1 data-zh="只能审查四分之一的提交，先看哪些？">Which quarter of the commits would you review first?</h1>
+<p class="intro" data-zh="在 656 条 JDT 测试提交中，有 332 条带缺陷标签。每次只看 164 条，比较按模型分数排序和随机抽取的结果。">Of 656 JDT test commits, 332 carry defect labels. Compare the highest-ranked 164 with a random sample of the same size.</p>
+<div class="layout">
+<figure class="card">
+<div class="split"><h2 data-zh="164 条提交中的缺陷标签">Defect labels in 164 reviews</h2>
+<div class="switches" role="group" aria-label="Run / 随机种子">
+<button data-run="all" aria-pressed="true" data-zh="均值">Mean</button><button data-run="42">42</button><button data-run="88">88</button><button data-run="1234">1234</button></div></div>
+<div class="legend"><span><i></i><span data-zh="有缺陷标签">Defect label</span></span><span><i class="off"></i><span data-zh="无缺陷标签">No defect label</span></span></div>
+<div class="chart"><div class="split"><strong data-zh="模型排序前 25%">Top 25% by model score</strong><b id="topPct"></b></div><div class="waffle" id="ranked" aria-hidden="true"></div><p id="labelled" class="fine"></p></div>
+<div class="chart"><div class="split"><strong data-zh="随机抽取的期望值">Random sample · expected</strong><b id="basePct"></b></div><div class="waffle" id="random" aria-hidden="true"></div><p id="baseline" class="fine"></p></div>
+<hr><figcaption class="fine" data-zh="每格对应一条提交，按标签分组，位置不代表实际排名。选择随机种子可查看单次训练结果。">Each square represents one commit, grouped by label. Positions do not encode rank. Select a seed to see an individual run.</figcaption>
+</figure>
+<aside class="card"><div aria-live="polite"><div class="eyebrow" id="runName"></div><strong class="value" id="gap"></strong><p data-zh="与随机抽取相比，带缺陷标签的提交占比增加的百分点。">percentage points above the expected share in a random sample.</p><hr>
+<dl><dt data-zh="前 164 条中带标签的数量">Labelled in top 164</dt><dd id="n"></dd><dt>F1</dt><dd id="f1"></dd><dt>ROC-AUC</dt><dd id="auc"></dd></dl></div>
+<p class="fine" data-zh="实验统计的是带缺陷标签的提交，无法据此推算线上减少了多少缺陷。">These are labelled commits. The study did not measure bugs prevented in production.</p>
+<button class="primary full" id="try" data-zh="查看 Java 示例 →">Try a Java example →</button></aside>
+</div>
+<details><summary data-zh="实验如何计算？">How were these results calculated?</summary>
+<p data-zh="三个随机种子共用同一测试集。每次按模型分数从高到低排序，统计前 164 条中有缺陷标签的提交。随机抽取的期望值为 164 × 332 ÷ 656 = 83。均值视图对三次结果取平均，四舍五入前计算差值。">Each run ranks the same test set by score. The expected count for a random selection is 164 × 332 ÷ 656 = 83. The mean view averages three runs. Differences use unrounded values.</p>
+<p data-zh="JDT 模型用交叉注意力结合提交说明和代码，并加入 14 项变更指标。F1 阈值为 0.5，ROC-AUC 使用连续分数。审查页单独展示网页模型的历史输出，两套实验相互独立。">The JDT model combines text and code through cross-attention and uses 14 change metrics. F1 uses a 0.5 threshold. ROC-AUC uses continuous scores. The review tab replays a separate web model.</p>
+<p><a href="https://github.com/yirenyinjiuzui/bugscope-nexus/blob/main/summary.csv" target="_blank" rel="noopener">summary.csv ↗</a></p></details>
+</section>
+<section id="review" hidden>
+<h1 data-zh="审查一条 Java 提交">Review a Java commit</h1>
+<p class="intro" data-zh="三个虚构示例使用本地网页模型已记录的分数。修改说明或代码后，页面只计算输入指标。此页不运行模型。">Three fictional changes replay saved scores from the web model. Edit a message or diff to recalculate the input features. No model runs in this browser.</p>
+<div class="layout"><div class="card"><div class="split"><h2><label style="margin:0" for="example" data-zh="选择示例">Example</label></h2><select id="example"><option value="0" data-zh="库存合计">Inventory total</option><option value="1" data-zh="标签格式">Label formatting</option><option value="2" data-zh="预计送达日期">Shipping estimate</option></select></div>
+<label for="msg" data-zh="提交说明">Commit message</label><textarea id="msg" rows="1" spellcheck="false" maxlength="500" autocomplete="off"></textarea>
+<div class="split editline"><label id="diffLabel" for="diff" data-zh="Java 代码变更">Java diff</label><div><button id="reset" data-zh="还原示例">Reset</button> <button id="edit">Edit diff</button></div></div>
+<pre id="code" tabindex="0" aria-labelledby="diffLabel"></pre><textarea spellcheck="false" id="diff" maxlength="50000" aria-labelledby="diffLabel" hidden></textarea>
+</div>
+<aside class="card">
+<div aria-live="polite"><div class="eyebrow" id="state"></div><strong class="value" id="score"></strong><p class="fine" id="explain"></p></div>
+<hr><h2 data-zh="四项输入指标">Four input features</h2>
+<dl><dt data-zh="新增行">Added lines</dt><dd id="added"></dd><dt data-zh="删除行">Deleted lines</dt><dd id="deleted"></dd><dt data-zh="文件数">Files</dt><dd id="files"></dd><dt data-zh="含修复关键词">Fix keyword</dt><dd id="fix"></dd></dl>
+<p class="fine" data-zh="网页模型另有 10 项固定默认值，与 JDT 实验不同。">The web model uses ten additional fixed defaults. The JDT study uses a separate model.</p>
+<button class="primary full" id="save" data-zh="保存至本页">Save review</button><p id="notice" class="fine" role="status"></p>
+</aside></div>
+</section>
+<section id="history" hidden>
+<h1 data-zh="已保存的审查记录">Saved reviews</h1>
+<p class="intro" data-zh="记录只保留在当前页面内，刷新即清空。导出文件只包含编号、时间、示例名、分数和来源。">Reviews stay in this page until you reload it. The CSV contains only the ID, timestamp, example name, score and source.</p>
+<div class="card"><div class="split"><h2 data-zh="本次会话">This session</h2><button class="primary" id="download" data-zh="导出 CSV">Download CSV</button></div>
+<p id="empty" data-zh="在代码审查页选择一个示例并保存，记录将显示在这里。">Save an example in Review a change to see it here.</p>
+<table id="table" hidden><thead><tr><th data-zh="示例">Example</th><th data-zh="时间 (UTC)">Time (UTC)</th><th data-zh="原始分数">Raw score</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section></main>
+<footer class="split wrap"><span data-zh="代码编辑仅在当前页面处理，内容不会上传。">Edits stay in this page. No code is uploaded.</span><a href="https://github.com/yirenyinjiuzui/bugscope-nexus" target="_blank" rel="noopener" data-zh="查看仓库与本地运行说明 ↗">Repository and local setup ↗</a></footer>
+<script>
+'use strict';
+const samples=[{"title":"Inventory total","commit_message":"Fix empty stock totals","code_diff":"diff --git a/Stock.java b/Stock.java\n--- a/Stock.java\n+++ b/Stock.java\n@@ -8,3 +8,4 @@\n int total(List\u003cInteger> bins) {\n+    if (bins == null) return 0;\n     return bins.stream().mapToInt(Integer::intValue).sum();\n }","recorded_score":0.00520387},{"title":"Label formatting","commit_message":"Use the display name for labels","code_diff":"diff --git a/Label.java b/Label.java\n--- a/Label.java\n+++ b/Label.java\n@@ -5,3 +5,3 @@\n String label(Product item) {\n-    return item.code();\n+    return item.displayName();\n }","recorded_score":0.00044994},{"title":"Shipping estimate","commit_message":"Handle weekends when quoting delivery dates","code_diff":"diff --git a/Delivery.java b/Delivery.java\n--- a/Delivery.java\n+++ b/Delivery.java\n@@ -2,3 +2,6 @@\n LocalDate eta(LocalDate start) {\n-    return start.plusDays(3);\n+    LocalDate date = start.plusDays(3);\n+    while (date.getDayOfWeek().getValue() > 5)\n+        date = date.plusDays(1);\n+    return date;\n }","recorded_score":0.00158024}];
+const runs=[{"seed":42,"commits":656,"positive":332,"predicted_positive":433,"true_positive":265,"top_size":164,"top_positive":123,"auc":0.70617656},{"seed":88,"commits":656,"positive":332,"predicted_positive":313,"true_positive":203,"top_size":164,"top_positive":111,"auc":0.66938123},{"seed":1234,"commits":656,"positive":332,"predicted_positive":291,"true_positive":183,"top_size":164,"top_positive":119,"auc":0.66822847}];
+const $=id=>document.getElementById(id), all=selector=>Array.from(document.querySelectorAll(selector));
+const saved=[];
+let zh=false,run='all';
+const t=(en,cn)=>zh?cn:en;
+const put=(id,value)=>{$(id).textContent=value};
+const translate=all('[data-zh]').map(el=>[el,el.textContent]);
+function show(id){
+  for(const b of all('[data-page]')){
+    const active=b.dataset.page===id;
+    b.setAttribute('aria-pressed',active);
+    $(b.dataset.page).hidden=!active;
+    if(active)b.focus({preventScroll:true});
+  }
+  window.scrollTo(0,0);
+}
+for(const b of all('[data-page]'))b.onclick=()=>show(b.dataset.page);
+$('try').onclick=()=>show('review');
+function squares(id,n,size){
+  const parent=$(id);
+  parent.replaceChildren();
+  for(let i=0;i<size;i++){
+    const cell=document.createElement('i');
+    if(i<n){
+      const fill=document.createElement('em');
+      fill.style.width=Math.min(1,n-i)*100+'%';
+      cell.append(fill);
+    }
+    parent.append(cell);
+  }
+}
+function experiment(){
+  for(const b of all('[data-run]'))b.setAttribute('aria-pressed',b.dataset.run===run);
+  const rows=runs.filter(r=>run==='all'||String(r.seed)===run);
+  const mean=f=>rows.reduce((sum,r)=>sum+f(r),0)/rows.length;
+  const top=mean(r=>r.top_positive),size=rows[0].top_size,base=mean(r=>r.positive/r.commits);
+  const n=top.toFixed(run==='all'?1:0),random=size*base;
+  put('runName',run==='all'?t('Mean of three runs','三次实验均值'):t('Seed ','随机种子 ')+run);
+  put('topPct',(top/size*100).toFixed(1)+'%');
+  put('basePct',(base*100).toFixed(1)+'%');
+  put('gap','+'+((top/size-base)*100).toFixed(1));
+  put('n',n);put('auc',mean(r=>r.auc).toFixed(3));
+  put('f1',mean(r=>2*r.true_positive/(r.positive+r.predicted_positive)).toFixed(3));
+  put('labelled',t(n+' labelled '+(run==='all'?'on average':'in this run'),(run==='all'?'平均':'本次')+'有 '+n+' 条带缺陷标签'));
+  put('baseline',t(random+' labelled in expectation','预计有 '+random+' 条带缺陷标签'));
+  squares('ranked',top,size);squares('random',random,size);
+}
+for(const b of all('[data-run]'))b.onclick=()=>{run=b.dataset.run;experiment()};
+function kind(s){
+  if(s.startsWith('+')&&!s.startsWith('+++'))return 'add';
+  if(s.startsWith('-')&&!s.startsWith('---'))return 'del';
+  return /^(diff --git|@@|---|\+\+\+)/.test(s)?'meta':'';
+}
+function preview(){
+  $('code').replaceChildren();
+  for(const s of $('diff').value.split('\n')){
+    const line=document.createElement('span');
+    line.textContent=s||' ';line.className=kind(s);$('code').append(line);
+  }
+}
+const match=()=>samples.find(r=>r.commit_message===$('msg').value&&r.code_diff===$('diff').value);
+function refresh(){
+  const message=$('msg').value,code=$('diff').value,lines=code.split('\n');
+  const ready=message.trim()&&code.trim(),sample=match();
+  put('state',sample?t('Recorded output','已记录的模型输出'):t('Features only','仅显示输入指标'));
+  put('score',sample?sample.recorded_score.toFixed(6):'—');
+  put('explain',sample?t('Raw model score for this fictional change. The value is uncalibrated.','虚构示例对应的原始分数，未经概率校准。'):ready?t('No saved score matches this edit. Reset the example to replay its score.','没有匹配的历史分数。还原示例即可回放。'):t('Enter a message and a diff.','请填写提交说明和代码变更。'));
+  put('added',ready?lines.filter(s=>kind(s)==='add').length:'—');
+  put('deleted',ready?lines.filter(s=>kind(s)==='del').length:'—');
+  put('files',ready?(lines.filter(s=>s.startsWith('diff --git')).length||1):'—');
+  put('fix',ready?(/fix|bug|issue|patch/i.test(message)?t('Yes','是'):t('No','否')):'—');
+  $('save').disabled=!sample;put('notice','');
+  put('edit',$('diff').hidden?t('Edit diff','编辑代码'):t('View diff','查看差异'));
+}
+function reset(){
+  const s=samples[$('example').selectedIndex];
+  $('msg').value=s.commit_message;$('diff').value=s.code_diff;
+  $('diff').hidden=true;$('code').hidden=false;preview();refresh();
+}
+$('example').onchange=$('reset').onclick=reset;
+$('edit').onclick=()=>{
+  $('diff').hidden=!$('diff').hidden;$('code').hidden=!$('diff').hidden;
+  if($('diff').hidden)preview();else $('diff').focus();
+  refresh();
+};
+$('msg').oninput=$('diff').oninput=refresh;
+function historyView(){
+  put('count',saved.length);$('download').disabled=$('table').hidden=!saved.length;
+  $('empty').hidden=saved.length>0;$('rows').replaceChildren();
+  for(const row of saved){
+    const tr=$('rows').insertRow();
+    for(const s of [$('example').options[row.index].textContent,row.time.slice(11,19),row.score.toFixed(6)])tr.insertCell().textContent=s;
+  }
+}
+$('save').onclick=()=>{
+  const s=match();if(!s)return;
+  saved.unshift({id:saved.length+1,time:new Date().toISOString(),index:samples.indexOf(s),score:s.recorded_score});
+  historyView();put('notice',t('Saved for this session.','已保存至当前会话。'));
+};
+$('download').onclick=()=>{
+  if(!saved.length)return;
+  const csv=['id,time_utc,example,score,source',...saved.map(r=>[r.id,r.time,samples[r.index].title,r.score,'recorded'].join(','))].join('\r\n')+'\r\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bugscope-reviews.csv';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('lang').onclick=()=>{
+  zh=!zh;document.documentElement.lang=zh?'zh-Hans':'en';put('lang',t('中文','English'));
+  for(const [el,en]of translate)el.textContent=t(en,el.dataset.zh);
+  experiment();refresh();historyView();
+};
+experiment();reset();historyView();
+</script></body></html>
