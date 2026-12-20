@@ -2,9 +2,15 @@
 
 **Which Java commits should a reviewer inspect first?** I built a bilingual review tool for my undergraduate capstone. This portfolio edition pairs a runnable FastAPI and Streamlit demo with an analysis of three separate JDT evaluation runs.
 
-[Run the demo](#run-the-demo) · [Study results](#if-you-can-review-one-commit-in-four) · [Check the numbers](#check-the-numbers) · [Local inference](#local-inference)
+[Open the live replay](https://yirenyinjiuzui.github.io/bugscope-nexus/) · [Run locally](#run-the-demo) · [Study results](#if-you-can-review-one-commit-in-four) · [Check the numbers](#check-the-numbers) · [Local inference](#local-inference)
 
 ![English review screen with a fictional Java change, recorded model output and four change indicators](preview.png)
+
+## Try the browser replay
+
+Start with the **JDT study**. Compare the top 164 commits with a random sample, then switch between seeds. In **Review a change**, pick one of three fictional Java changes. Edit the commit message or diff to see the four input features update. The recorded score appears only for an exact match. The browser runs no model and sends no code to a server.
+
+**Saved** keeps reviews in this tab until you reload. You can export them as CSV. To use the bilingual replay offline, [download the ZIP](https://codeload.github.com/yirenyinjiuzui/bugscope-nexus/zip/refs/heads/main), extract it and open `explore.html`.
 
 ## Run the demo
 
